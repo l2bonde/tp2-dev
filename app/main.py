@@ -11,6 +11,7 @@ class Task(BaseModel):
     completed: bool
 
 tasks = []
+workers = []
 
 @app.get ("/") # methode GET de HTTP
 async def root():
@@ -50,3 +51,7 @@ def delete_task(task_id: int):
             tasks.remove(task)
             return {"message": "Tâche supprimée avec succès"}
     raise HTTPException(status_code=404, detail="Tâche non trouvée")
+
+@app.get("/workers")
+async def get_workers():
+    return workers
