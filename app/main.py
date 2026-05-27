@@ -55,3 +55,11 @@ def delete_task(task_id: int):
 @app.get("/workers")
 async def get_workers():
     return workers
+
+@app.post("/workers")
+async def add_worker(worker: Worker):
+    for t in workers:
+        if w.id == worker.id:
+            raise HTTPException(status_code=400, detail="Un ouvirier avec cet ID existe déjà")
+    workers.append(worker)
+    return {"message": "Worker ajoutée avec succès", "worker": worker}
